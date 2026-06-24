@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>DrawParty Controller</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="phone-body">
+    <main class="phone-shell">
+      <section class="join-card" id="joinCard">
+        <h1>DrawParty</h1>
+        <form id="joinForm">
+          <label for="nameInput">Your name</label>
+          <input id="nameInput" name="name" maxlength="22" autocomplete="name" required />
+          <label for="photoInput">Face photo</label>
+          <input id="photoInput" class="photo-input" name="photo" type="file" accept="image/*" capture="user" required />
+          <div class="photo-preview empty" id="photoPreview">Take a selfie</div>
+          <button type="submit">Join Game</button>
+        </form>
+      </section>
+
+      <section class="controller hidden" id="controller">
+        <header class="phone-header">
+          <img class="phone-face hidden" id="phoneFace" alt="Your face photo" />
+          <div>
+            <p class="eyebrow" id="phonePhase">Lobby</p>
+            <h1 id="phoneHeadline">Waiting for the host</h1>
+          </div>
+          <strong id="scoreBadge">0</strong>
+        </header>
+
+        <section class="prompt-card hidden" id="promptCard">
+          <span id="promptLabel">Your prompt</span>
+          <strong id="promptText"></strong>
+        </section>
+
+        <section class="prompt-choice-list hidden" id="promptChoiceList"></section>
+
+        <section class="draw-tools hidden" id="drawTools">
+          <div class="swatches" id="swatches"></div>
+          <label class="range-label" for="brushSize">Brush</label>
+          <input id="brushSize" type="range" min="2" max="22" value="7" />
+          <button id="clearButton" type="button">Clear</button>
+        </section>
+
+        <div class="phone-canvas-wrap hidden" id="phoneCanvasWrap">
+          <canvas id="phoneCanvas" width="900" height="900"></canvas>
+        </div>
+
+        <form class="guess-form hidden" id="guessForm">
+          <label for="guessInput">Your guess</label>
+          <input id="guessInput" maxlength="80" autocomplete="off" />
+          <button type="submit">Send Guess</button>
+        </form>
+
+        <section class="vote-list hidden" id="voteList"></section>
+        <section class="waiting-card" id="waitingCard">Look up at the TV.</section>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/shared.js"></script>
+    <script src="/player.js"></script>
+  </body>
+</html>

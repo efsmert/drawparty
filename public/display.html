@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DrawParty Display</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="display-body">
+    <main class="display-shell">
+      <section class="stage-panel">
+        <div class="stage-top">
+          <div>
+            <p class="eyebrow" id="phaseLabel">Lobby</p>
+            <h1 id="headline">DrawParty</h1>
+          </div>
+          <div class="round-pill" id="roundLabel">Round 0</div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="displayCanvas" width="1200" height="760"></canvas>
+          <div class="canvas-overlay" id="canvasOverlay">
+            <div class="join-lockup">
+              <img id="qrCode" alt="QR code to join the game" />
+              <div>
+                <p>Join on your phone</p>
+                <strong id="joinUrl">Loading...</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="host-controls">
+          <button id="primaryButton">Start Game</button>
+          <button id="secondaryButton">Reset</button>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <section>
+          <h2>Players</h2>
+          <div class="player-list" id="playerList"></div>
+        </section>
+        <section>
+          <h2 id="activityTitle">How it works</h2>
+          <div class="activity-list" id="activityList">
+            <p class="muted">Open the phone link, join with a name, and the host screen will run the game.</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/shared.js"></script>
+    <script src="/display.js"></script>
+  </body>
+</html>

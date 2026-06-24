@@ -1,0 +1,21 @@
+{
+  "name": "build-me",
+  "version": "1.0.0",
+  "description": "A local Jackbox-style Pictionary party game for a TV host screen and phone controllers.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.3"
+  }
+}
